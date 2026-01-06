@@ -38,8 +38,11 @@ const Index = () => {
     return params;
   };
 
+  const [error, setError] = useState<string | null>(null);
+
   const fetchData = async () => {
     setLoading(true);
+    setError(null);
     try {
       const data = await fetchProducts(buildQueryParams());
       setAvailableVendors(data.available_vendors || []);
@@ -48,6 +51,8 @@ const Index = () => {
       setTotalPages(data.total_pages || 1);
     } catch (error) {
       console.error("Error fetching products:", error);
+      setError("Connection error: Unable to connect to backend server.");
+      setProducts([]);
     }
     setLoading(false);
   };
@@ -72,6 +77,17 @@ const Index = () => {
             {loading ? (
             <div className="flex items-center justify-center py-12">
               <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+            </div>
+            ) : error ? (
+            <div className="flex flex-col items-center justify-center py-16 text-center bg-card rounded-xl border border-border p-8">
+              <h2 className="text-xl font-bold text-foreground mb-2">Connection Error</h2>
+              <p className="text-muted-foreground mb-4">{error}</p>
+              <button
+                onClick={() => fetchData()}
+                className="px-4 py-2 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90"
+              >
+                Try Again
+              </button>
             </div>
             ) : (
             <>

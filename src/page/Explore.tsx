@@ -17,20 +17,49 @@ const Explore = () => {
 
   const [categories, setCategories] = useState<any[]>([]); // array of category objects
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
+  const fetchExplore = () => {
+    setLoading(true);
+    setError(null);
     getExploreContents()
       .then((data) => {
         setCategories(data.products || []);
       })
       .catch((err) => {
         console.error("Error fetching explore contents:", err);
+        setError("Connection error: Unable to connect to backend server.");
         setCategories([]);
       })
       .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    fetchExplore();
   }, []); // run once on mount
 
   if (loading) return <LoadingText />;
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Header />
+        <Sidebar />
+        <main className="pt-16 lg:pl-56">
+          <div className="p-8 max-w-xl mx-auto text-center py-24">
+            <h2 className="text-2xl font-bold text-foreground mb-2">Connection Error</h2>
+            <p className="text-muted-foreground mb-6">{error}</p>
+            <button
+              onClick={fetchExplore}
+              className="px-4 py-2 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90"
+            >
+              Try Again
+            </button>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background">
