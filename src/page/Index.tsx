@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import Header from "@/components/layout/Header";
 import Sidebar from "@/components/layout/Sidebar";
 import HeroBanner from "@/components/sections/HeroBanner";
+import LandingHero from "@/components/sections/LandingHero";
 import StoreCarousel from "@/components/sections/StoreCarousel";
 import DealsSection from "@/components/sections/DealsSection";
 import { fetchProducts } from "@/lib/api";
@@ -72,6 +73,7 @@ const Index = () => {
       
       <main className="pt-16 lg:pl-60">
         <div className="p-4 lg:p-8 max-w-6xl">
+          <LandingHero />
           <HeroBanner />
           <StoreCarousel stores={availableVendors.map(vendor => ({ name: vendor }))} setFilters={setFilters} />
             {loading ? (
