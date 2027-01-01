@@ -83,6 +83,8 @@
   "overrides": {
     "@remix-run/router@1.23.1": "1.23.3",
     "react-router@6.30.2": "7.18.5",
-    "postcss-selector-parser@6.0.10": "6.1.6"
+    "postcss-selector-parser@6.0.10": "6.1.6",
+    "react-router@6.30.6": "7.18.5",
+    "minimatch@9.0.9": "11.0.25"
   }
 }
